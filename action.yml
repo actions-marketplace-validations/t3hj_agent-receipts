@@ -1,0 +1,20 @@
+name: Agent Receipts
+description: Verify the receipt ledger and print the latest receipt summary
+author: Tehj Patel
+inputs:
+  root:
+    description: Repository root containing .agent-receipts/
+    required: false
+    default: "."
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Verify receipt chain
+      shell: bash
+      run: python -m agent_receipts --root "${{ inputs.root }}" verify
+    - name: Latest receipt summary
+      shell: bash
+      run: python -m agent_receipts --root "${{ inputs.root }}" summary >> "$GITHUB_STEP_SUMMARY" || true
