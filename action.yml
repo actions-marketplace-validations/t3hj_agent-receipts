@@ -14,7 +14,11 @@ runs:
         python-version: "3.12"
     - name: Verify receipt chain
       shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
       run: python -m agent_receipts --root "${{ inputs.root }}" verify
     - name: Latest receipt summary
       shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
       run: python -m agent_receipts --root "${{ inputs.root }}" summary >> "$GITHUB_STEP_SUMMARY" || true
