@@ -1,5 +1,9 @@
 # Agent Receipts
 
+[![CI](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
 A tamper-evident proof ledger for coding-agent work.
 
 Agent tools can change code fast. Maintainers still need to answer:
@@ -9,6 +13,15 @@ hash-chained local ledger you can commit alongside your code.
 
 Deterministic. Local-first. No model calls, no cloud account, no
 telemetry, nothing uploaded.
+
+## Install
+
+```bash
+pip install "git+https://github.com/t3hj/agent-receipts.git"
+```
+
+Or clone and run it in place — Python 3.10+, standard library only,
+nothing else to install.
 
 ## Quick start
 
@@ -30,6 +43,26 @@ python -m agent_receipts summary  # Markdown block for a pull request
 `--run-test` runs the command and records its real exit code, so a
 failing build is recorded as failing. `--test "pytest=0"` records a
 result you already have.
+
+## Example output
+
+```text
+$ agent-receipts verify
+OK: 1 receipt(s), chain intact
+```
+
+```markdown
+### Receipt #0: Agent Receipts MVP
+
+- Head commit: `b0646f72810a`
+- Test `python3 -m unittest discover -s tests`: passed
+- Claim: Tampering breaks verification
+- Not verified: PyPI packaging
+- Approved by: Tehj Patel
+- Receipt hash: `cc028182db7288d8…`
+```
+
+Full example: [examples/dogfood-summary.md](examples/dogfood-summary.md).
 
 ## What a receipt contains
 
