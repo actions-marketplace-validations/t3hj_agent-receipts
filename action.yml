@@ -1,4 +1,4 @@
-name: Agent Receipts
+name: Verify Agent Receipts
 description: Verify the receipt ledger and print the latest receipt summary
 author: Tehj Patel
 inputs:
@@ -22,3 +22,7 @@ runs:
       env:
         PYTHONPATH: ${{ github.action_path }}
       run: python -m agent_receipts --root "${{ inputs.root }}" summary >> "$GITHUB_STEP_SUMMARY" || true
+
+branding:
+  icon: shield
+  color: green
