@@ -6,6 +6,8 @@
 
 A tamper-evident proof ledger for coding-agent work.
 
+![Agent Receipts demo](docs/demo.gif)
+
 Agent tools can change code fast. Maintainers still need to answer:
 what exactly changed, what evidence was checked, what was *not*
 verified, and who approved it? Agent Receipts records that as a
